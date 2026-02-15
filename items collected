@@ -1,0 +1,36 @@
+import pandas as pd
+from mlxtend.frequent_patterns import apriori, association_rules
+
+# 1. Load Transaction Data (Example format: InvoiceNo, Description, Quantity)
+# You can use 'Online Retail.csv' or any grocery dataset
+data = pd.read_csv('data/Groceries.csv')
+
+# 2. Data Preprocessing (Pivot table to show 1 if bought, 0 if not)
+# This assumes your data has 'TransactionID' and 'ItemDescription'
+basket = (data.groupby(['TransactionID', 'ItemDescription'])['Quantity']
+          .sum().unstack().reset_index().fillna(0)
+          .set_index('TransactionID'))
+
+def encode_units(x):
+    if x <= 0: return 0
+    if x >= 1: return 1
+
+basket_sets = basket.applymap(encode_units)
+
+# 3. Generate Frequent Itemsets
+frequent_itemsets = apriori(basket_sets, min_support=0.05, use_colnames=True)
+
+# 4. Generate Association Rules
+rules = association_rules(frequent_itemsets, metric="lift", min_threshold=1)
+
+# 5. Result
+print("Top Association Rules:")
+print(rules[['antecedents', 'consequents', 'support', 'confidence', 'lift']].head())
+# Updated for the standard Kaggle Groceries Dataset
+data = pd.read_csv('data/Groceries_dataset.csv')
+
+# The Kaggle dataset usually has: Member_number, Date, itemDescription
+# We need to transform it for Apriori
+basket = (data.groupby(['Member_number', 'itemDescription'])['itemDescription']
+          .count().unstack().reset_index().fillna(0)
+          .set_index('Member_number'))

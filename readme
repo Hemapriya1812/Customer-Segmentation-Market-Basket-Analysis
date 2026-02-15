@@ -1,0 +1,25 @@
+# Project Title: Customer Segmentation and Market Basket Analysis
+# Done By: HEMAPRIYA
+
+### 1. Project Description
+A dual-purpose retail analytics project:
+1. Customer Segmentation: Grouping customers by income/spending using K-Means Clustering.
+2. Market Basket Analysis: Discovering product associations using the Apriori Algorithm.
+
+### 2. Tech Stack
+- Language: Python
+- Libraries: Pandas, Scikit-learn, Mlxtend, Seaborn
+- Algorithms: K-Means (Clustering), Apriori (Association Rule Mining)
+
+### 3. Datasets Used
+- Mall_Customers.csv (for Segmentation)
+- Groceries_dataset.csv (for Market Basket Analysis)
+
+### 4. Key Insights Provided
+- Identifies "Target" customers (High Income, High Spending).
+- Identifies "Standard" customers (Average Income, Average Spending).
+- Discover rules like {Bread} -> {Milk} for better store layout.
+
+### 5. How to Run
+- Run 'segmentation.py' for customer clusters.
+- Run 'basket_analysis.py' for product association rules.
